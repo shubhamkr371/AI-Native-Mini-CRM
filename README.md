@@ -1,4 +1,4 @@
-# Aurix AI-Native CRM
+#  AI-Native-mini-CRM
 
 A stunning, intelligent Mini CRM designed for modern brands to segment shoppers, craft personalized messages with AI, and track campaign performance.
 
