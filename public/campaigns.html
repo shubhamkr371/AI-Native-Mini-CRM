@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build and launch campaigns to your segments">
+  <title>Aurix CRM — Campaign Builder</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>AI-Native Mini CRM</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html"><span class="nav-icon">📊</span><span>Dashboard</span></a></li>
+        <li><a href="customers.html"><span class="nav-icon">👥</span><span>Customers</span></a></li>
+        <li><a href="campaigns.html"><span class="nav-icon">🚀</span><span>Campaigns</span></a></li>
+        <li><a href="analytics.html"><span class="nav-icon">📈</span><span>Analytics</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header flex-between">
+        <div>
+          <h2>Campaign Builder</h2>
+          <p>Create targeted, personalized messaging for your audience</p>
+        </div>
+      </div>
+
+      <!-- Wizard Navigation -->
+      <div class="wizard">
+        <div class="wizard-step active" id="nav-step-1">
+          <div class="step-number">1</div>
+          <span>Audience</span>
+        </div>
+        <div class="wizard-divider"></div>
+        <div class="wizard-step" id="nav-step-2">
+          <div class="step-number">2</div>
+          <span>Message</span>
+        </div>
+        <div class="wizard-divider"></div>
+        <div class="wizard-step" id="nav-step-3">
+          <div class="step-number">3</div>
+          <span>Review</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Audience -->
+      <div class="step-content active" id="step-1">
+        <div class="grid-2">
+          <!-- Left: Filter Controls -->
+          <div class="card">
+            <div class="card-header flex-between">
+              <h3 class="card-title">Define Segment</h3>
+              <button class="btn btn-sm btn-secondary" onclick="openAIAudienceModal()">✨ Ask AI</button>
+            </div>
+            
+            <div class="form-group">
+              <label>Campaign Name *</label>
+              <input type="text" class="form-input" id="campaign-name" placeholder="e.g. Summer Sale Re-engagement">
+            </div>
+
+            <h4 class="text-muted" style="margin: 24px 0 12px; font-size: 0.85rem; text-transform: uppercase;">Filters</h4>
+            
+            <div class="grid-2">
+              <div class="form-group">
+                <label>City</label>
+                <select class="form-select" id="filter-city" onchange="previewAudience()">
+                  <option value="">Any City</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Segment Tags</label>
+                <!-- Multi-select simulated by comma-separated text for simplicity -->
+                <input type="text" class="form-input" id="filter-tags" placeholder="e.g. high-spender, loyal" oninput="previewAudience()">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Min Spent (₹)</label>
+                <input type="number" class="form-input" id="filter-min-spent" oninput="previewAudience()">
+              </div>
+              <div class="form-group">
+                <label>Days Since Last Order</label>
+                <input type="number" class="form-input" id="filter-days-inactive" placeholder="e.g. 60" oninput="previewAudience()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Audience Preview -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Audience Preview</h3>
+            </div>
+            
+            <div id="audience-loading" class="text-center" style="display: none;">
+              <div class="spinner"></div>
+            </div>
+            
+            <div id="audience-stats">
+              <div class="audience-preview text-center">
+                <h1 style="font-size: 3rem; color: var(--accent); margin-bottom: 8px;" id="preview-count">—</h1>
+                <p class="text-muted text-uppercase" style="letter-spacing: 1px;">Matching Customers</p>
+              </div>
+              
+              <div class="audience-preview mt-lg">
+                <div class="audience-stat">
+                  <span class="text-muted">Total Potential Value</span>
+                  <span class="font-bold" id="preview-value">—</span>
+                </div>
+                <div class="audience-stat">
+                  <span class="text-muted">Average Order Value</span>
+                  <span class="font-bold" id="preview-avg">—</span>
+                </div>
+                <div class="audience-stat">
+                  <span class="text-muted">Top Cities</span>
+                  <span class="font-bold" id="preview-cities">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-lg text-right">
+              <button class="btn btn-primary" onclick="goToStep(2)">Next: Craft Message →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Message -->
+      <div class="step-content" id="step-2">
+        <div class="card mb-lg">
+          <div class="card-header">
+            <h3 class="card-title">Select Channel</h3>
+          </div>
+          <div class="channel-options">
+            <div class="channel-option selected" onclick="selectChannel('whatsapp')">
+              <div class="channel-icon">💬</div>
+              <div class="channel-name">WhatsApp</div>
+            </div>
+            <div class="channel-option" onclick="selectChannel('sms')">
+              <div class="channel-icon">📱</div>
+              <div class="channel-name">SMS</div>
+            </div>
+            <div class="channel-option" onclick="selectChannel('email')">
+              <div class="channel-icon">📧</div>
+              <div class="channel-name">Email</div>
+            </div>
+            <div class="channel-option" onclick="selectChannel('rcs')">
+              <div class="channel-icon">✨</div>
+              <div class="channel-name">RCS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header flex-between">
+            <h3 class="card-title">Message Content</h3>
+            <button class="btn btn-sm btn-secondary" onclick="openAIMessageModal()">✨ Draft with AI</button>
+          </div>
+          
+          <div class="form-group">
+            <label>Variables you can use:</label>
+            <div class="flex gap-sm">
+              <span class="tag tag-amber" style="cursor: pointer;" onclick="insertVar('{{name}}')">{{name}}</span>
+              <span class="tag tag-amber" style="cursor: pointer;" onclick="insertVar('{{city}}')">{{city}}</span>
+            </div>
+          </div>
+
+          <div class="form-group" id="email-subject-group" style="display: none;">
+            <label>Subject Line</label>
+            <input type="text" class="form-input" id="message-subject" placeholder="Enter subject line">
+          </div>
+          
+          <div class="form-group">
+            <label>Message Body</label>
+            <textarea class="form-textarea" id="message-body" rows="6" placeholder="Write your message here..."></textarea>
+          </div>
+
+          <div class="flex-between mt-lg">
+            <button class="btn btn-secondary" onclick="goToStep(1)">← Back</button>
+            <button class="btn btn-primary" onclick="goToStep(3)">Next: Review →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Review -->
+      <div class="step-content" id="step-3">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Review & Launch</h3>
+          </div>
+          
+          <div class="grid-2 gap-lg">
+            <!-- Review Details -->
+            <div>
+              <h4 class="text-muted text-uppercase mb-sm" style="font-size: 0.8rem;">Campaign Details</h4>
+              <div style="background: var(--bg-secondary); padding: var(--space-md); border-radius: var(--radius-md); margin-bottom: var(--space-lg);">
+                <p><strong>Name:</strong> <span id="review-name"></span></p>
+                <p><strong>Channel:</strong> <span id="review-channel" style="text-transform: capitalize;"></span></p>
+                <p><strong>Audience Size:</strong> <span class="text-accent font-bold" id="review-count"></span> customers</p>
+              </div>
+
+              <h4 class="text-muted text-uppercase mb-sm" style="font-size: 0.8rem;">Message Preview</h4>
+              <div style="background: var(--bg-secondary); padding: var(--space-md); border-radius: var(--radius-md); border-left: 3px solid var(--accent);">
+                <p id="review-message" style="white-space: pre-wrap; font-size: 0.9rem;"></p>
+              </div>
+            </div>
+            
+            <!-- Launch Action -->
+            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--bg-card-hover); border-radius: var(--radius-lg); padding: var(--space-xl);">
+              <div style="font-size: 4rem; margin-bottom: var(--space-md);">🚀</div>
+              <h3 style="margin-bottom: var(--space-sm);">Ready to Launch?</h3>
+              <p class="text-muted text-center mb-lg">Messages will be queued and sent immediately. This action cannot be undone.</p>
+              
+              <div class="flex gap-md w-full" style="justify-content: center;">
+                <button class="btn btn-secondary" onclick="goToStep(2)">← Back</button>
+                <button class="btn btn-primary btn-lg" id="btn-launch" onclick="launchCampaign()">Launch Campaign</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- AI Audience Modal -->
+    <div class="modal-overlay" id="ai-audience-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>✨ AI Segment Suggestion</h3>
+          <button class="modal-close" onclick="closeModal('ai-audience-modal')">✕</button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted mb-md">Describe your marketing goal, and AI will suggest the best audience filters.</p>
+          <div class="form-group">
+            <textarea class="form-textarea" id="ai-goal-input" rows="3" placeholder="e.g. I want to re-engage customers who haven't bought anything in 2 months"></textarea>
+          </div>
+          
+          <div id="ai-audience-result" style="display: none; background: var(--bg-secondary); padding: 16px; border-radius: 8px; border: 1px solid var(--accent-dim);">
+            <p class="text-accent font-bold mb-sm">AI Suggestion:</p>
+            <p id="ai-audience-explanation" class="mb-sm" style="font-size: 0.9rem;"></p>
+            <pre id="ai-audience-filters" style="background: var(--bg-card); padding: 8px; border-radius: 4px; font-size: 0.8rem; overflow-x: auto; color: var(--text-secondary);"></pre>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('ai-audience-modal')">Cancel</button>
+          <button class="btn btn-primary" id="btn-ai-suggest" onclick="suggestSegment()">Ask AI</button>
+          <button class="btn btn-success" id="btn-ai-apply" style="display: none;" onclick="applyAISegment()">Apply Filters</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Message Modal -->
+    <div class="modal-overlay" id="ai-message-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>✨ AI Message Writer</h3>
+          <button class="modal-close" onclick="closeModal('ai-message-modal')">✕</button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted mb-md">Let AI write a personalized message optimized for your chosen channel.</p>
+          <div class="form-group">
+            <label>Campaign Goal</label>
+            <input type="text" class="form-input" id="ai-msg-goal" placeholder="e.g. Announce our new summer collection with a 20% discount code SUMMER20">
+          </div>
+          <div class="form-group">
+            <label>Brand Tone</label>
+            <input type="text" class="form-input" id="ai-msg-tone" value="Friendly, modern, and exciting">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('ai-message-modal')">Cancel</button>
+          <button class="btn btn-primary" id="btn-ai-draft" onclick="draftMessage()">Draft Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/campaigns.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your shoppers — view customer data, orders, and segments">
+  <title>Aurix CRM — Customers</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>AI-Native Mini CRM</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html"><span class="nav-icon">📊</span><span>Dashboard</span></a></li>
+        <li><a href="customers.html"><span class="nav-icon">👥</span><span>Customers</span></a></li>
+        <li><a href="campaigns.html"><span class="nav-icon">🚀</span><span>Campaigns</span></a></li>
+        <li><a href="analytics.html"><span class="nav-icon">📈</span><span>Analytics</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header flex-between">
+        <div>
+          <h2>Customers</h2>
+          <p>Manage your shopper base and track purchase behavior</p>
+        </div>
+        <div class="flex gap-md">
+          <button class="btn btn-secondary" id="btn-import" onclick="openImportModal()">📥 Import</button>
+          <button class="btn btn-primary" id="btn-add" onclick="openAddModal()">+ Add Customer</button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="form-group">
+          <label>Search</label>
+          <input type="text" class="form-input" id="filter-search" placeholder="Name or email..." oninput="loadCustomers()">
+        </div>
+        <div class="form-group">
+          <label>City</label>
+          <select class="form-select" id="filter-city" onchange="loadCustomers()">
+            <option value="">All Cities</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Segment</label>
+          <select class="form-select" id="filter-tag" onchange="loadCustomers()">
+            <option value="">All Segments</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sort By</label>
+          <select class="form-select" id="filter-sort" onchange="loadCustomers()">
+            <option value="created_at">Newest</option>
+            <option value="total_spent">Highest Spend</option>
+            <option value="order_count">Most Orders</option>
+            <option value="name">Name A-Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Customer Count -->
+      <p class="text-muted mb-md" id="customer-count">Loading...</p>
+
+      <!-- Customers Table -->
+      <div class="card">
+        <div class="table-container" id="customers-table">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Add Customer Modal -->
+    <div class="modal-overlay" id="add-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Add Customer</h3>
+          <button class="modal-close" onclick="closeModal('add-modal')">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Name *</label>
+            <input type="text" class="form-input" id="add-name" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" class="form-input" id="add-email" placeholder="email@example.com">
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="text" class="form-input" id="add-phone" placeholder="+91XXXXXXXXXX">
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" class="form-input" id="add-city" placeholder="City name">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('add-modal')">Cancel</button>
+          <button class="btn btn-primary" id="btn-save-customer" onclick="saveCustomer()">Save Customer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div class="modal-overlay" id="import-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Import Customers</h3>
+          <button class="modal-close" onclick="closeModal('import-modal')">✕</button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted mb-md">Paste a JSON array of customers. Each customer needs at least <code>name</code> and <code>email</code>.</p>
+          <div class="form-group">
+            <label>JSON Data</label>
+            <textarea class="form-textarea" id="import-data" rows="10" placeholder='[{"name": "John", "email": "john@example.com", "phone": "+91...", "city": "Mumbai"}]'></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('import-modal')">Cancel</button>
+          <button class="btn btn-primary" onclick="importCustomers()">Import</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Detail Modal -->
+    <div class="modal-overlay" id="detail-modal">
+      <div class="modal" style="max-width: 700px;">
+        <div class="modal-header">
+          <h3 id="detail-name">Customer Details</h3>
+          <button class="modal-close" onclick="closeModal('detail-modal')">✕</button>
+        </div>
+        <div class="modal-body" id="detail-body">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Chat Panel -->
+    <div class="ai-panel" id="ai-panel">
+      <button class="ai-toggle" id="ai-toggle" title="AI Assistant">🤖</button>
+      <div class="ai-chat-box" id="ai-chat-box">
+        <div class="ai-chat-header">
+          <div class="ai-dot"></div>
+          <h3>Aurix AI Assistant</h3>
+        </div>
+        <div class="ai-messages" id="ai-messages">
+          <div class="ai-message bot">
+            👋 Hi! I can help you find specific customers. Try: "show me high spenders in Delhi"
+          </div>
+        </div>
+        <div class="ai-chat-input">
+          <input type="text" id="ai-input" placeholder="Ask me anything..." />
+          <button id="ai-send">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/customers.js"></script>
+</body>
+</html>

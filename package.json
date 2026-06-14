@@ -1,0 +1,20 @@
+{
+  "name": "AI-Native Mini CRM",
+  "version": "1.0.0",
+  "description": "AI-Native Mini CRM for Reaching Shoppers",
+  "scripts": {
+    "start": "node server/index.js",
+    "channel": "node channel-service/index.js",
+    "dev": "concurrently \"node server/index.js\" \"node channel-service/index.js\"",
+    "seed": "node server/seed-data.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "concurrently": "^9.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.0",
+    "openai": "^4.77.0",
+    "uuid": "^11.0.0"
+  }
+}

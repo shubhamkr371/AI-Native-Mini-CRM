@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track campaign performance and message delivery metrics">
+  <title>Aurix CRM — Analytics</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>AI-Native Mini CRM</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html"><span class="nav-icon">📊</span><span>Dashboard</span></a></li>
+        <li><a href="customers.html"><span class="nav-icon">👥</span><span>Customers</span></a></li>
+        <li><a href="campaigns.html"><span class="nav-icon">🚀</span><span>Campaigns</span></a></li>
+        <li><a href="analytics.html"><span class="nav-icon">📈</span><span>Analytics</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header flex-between">
+        <div>
+          <h2>Analytics</h2>
+          <p>Track the real-time performance of your campaigns</p>
+        </div>
+        <button class="btn btn-secondary" onclick="loadCampaigns()">🔄 Refresh Data</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">All Campaigns</h3>
+        </div>
+        <div id="campaigns-table">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Campaign Drill-down Modal -->
+    <div class="modal-overlay" id="campaign-modal">
+      <div class="modal" style="max-width: 800px;">
+        <div class="modal-header flex-between">
+          <div>
+            <h3 id="modal-campaign-name">Campaign Detail</h3>
+            <div id="modal-campaign-meta" class="text-muted mt-sm" style="font-size: 0.8rem;"></div>
+          </div>
+          <button class="modal-close" onclick="closeModal('campaign-modal')">✕</button>
+        </div>
+        <div class="modal-body" id="modal-campaign-body">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Chat Panel -->
+    <div class="ai-panel" id="ai-panel">
+      <button class="ai-toggle" id="ai-toggle" title="AI Assistant">🤖</button>
+      <div class="ai-chat-box" id="ai-chat-box">
+        <div class="ai-chat-header">
+          <div class="ai-dot"></div>
+          <h3>Aurix AI Assistant</h3>
+        </div>
+        <div class="ai-messages" id="ai-messages">
+          <div class="ai-message bot">
+            👋 Ask me about your performance! Try: "How is my latest campaign doing?"
+          </div>
+        </div>
+        <div class="ai-chat-input">
+          <input type="text" id="ai-input" placeholder="Ask me anything..." />
+          <button id="ai-send">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>
