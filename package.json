@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "description": "AI-Native Mini CRM for Reaching Shoppers",
   "scripts": {
-    "start": "node server/index.js",
+    "start": "node server/seed-data.js && node server/index.js",
     "channel": "node channel-service/index.js",
-    "dev": "concurrently \"node server/index.js\" \"node channel-service/index.js\"",
+    "dev": "node server/seed-data.js && concurrently \"node server/index.js\" \"node channel-service/index.js\"",
     "seed": "node server/seed-data.js"
   },
   "dependencies": {
